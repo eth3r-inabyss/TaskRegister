@@ -51,16 +51,38 @@ dotnet run
 
 Once the application starts, it displays the available commands:
 
-| | Command | Description |
-|:-:|---|---|
-| <img src="assets/brand/icons/cmd-rt.png" alt="RT" width="40"> | `RT <description>` | Register a new task. |
-| <img src="assets/brand/icons/cmd-lt.png" alt="LT" width="40"> | `LT` | List all registered tasks. |
-| <img src="assets/brand/icons/cmd-mt.png" alt="MT" width="40"> | `MT <ID>` | Mark a task as completed. |
-| <img src="assets/brand/icons/cmd-q.png" alt="Q" width="40"> | `Q` | Exit the application. |
+<table width="100%">
+  <thead>
+    <tr>
+      <th colspan="2" align="left">Command</th>
+      <th align="left">Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="72" align="center"><img src="assets/brand/icons/cmd-rt.png" alt="RT" width="40"></td>
+      <td width="30%"><code>RT &lt;description&gt;</code></td>
+      <td>Register a new task.</td>
+    </tr>
+    <tr>
+      <td width="72" align="center"><img src="assets/brand/icons/cmd-lt.png" alt="LT" width="40"></td>
+      <td><code>LT</code></td>
+      <td>List all registered tasks.</td>
+    </tr>
+    <tr>
+      <td width="72" align="center"><img src="assets/brand/icons/cmd-mt.png" alt="MT" width="40"></td>
+      <td><code>MT &lt;ID&gt;</code></td>
+      <td>Mark a task as completed.</td>
+    </tr>
+    <tr>
+      <td width="72" align="center"><img src="assets/brand/icons/cmd-q.png" alt="Q" width="40"></td>
+      <td><code>Q</code></td>
+      <td>Exit the application.</td>
+    </tr>
+  </tbody>
+</table>
 
-<p align="center">
-  <img src="assets/illustrations/terminal-session.png" alt="Example session: RT Study C#, LT, MT 1 and Q" width="80%">
-</p>
+<img src="assets/illustrations/terminal-session.png" alt="Example session: RT Study C#, LT, MT 1 and Q" width="100%">
 
 ### Examples
 
@@ -116,33 +138,25 @@ The application follows a simple object-oriented structure:
 - **GestorTarefas:** Manages task registration, listing and completion.
 - **Tarefa:** Represents an individual task, storing its ID, description and completion status.
 
-<p align="center">
-  <img src="assets/diagrams/classes.png" alt="Class diagram: Program uses GestorTarefas, which holds up to 100 Tarefa objects" width="90%">
-</p>
+<img src="assets/diagrams/classes.png" alt="Class diagram: Program uses GestorTarefas, which holds up to 100 Tarefa objects" width="100%">
 
 ### Command loop
 
 `Program` reads a line, splits it into a command and an argument, and handles it according to the command until `Q` is entered.
 
-<p align="center">
-  <img src="assets/diagrams/command-loop.png" alt="Flow diagram of the command loop in Program.Main" width="100%">
-</p>
+<img src="assets/diagrams/command-loop.png" alt="Flow diagram of the command loop in Program.Main" width="100%">
 
 ### Storage
 
 Tasks are stored in an in-memory array with a maximum capacity of **100 tasks**. Each task receives a unique, incrementing identifier during the application's execution.
 
-<p align="center">
-  <img src="assets/diagrams/storage.png" alt="Storage diagram: an array of 100 slots with quantidadeTarefas and proximoId" width="100%">
-</p>
+<img src="assets/diagrams/storage.png" alt="Storage diagram: an array of 100 slots with quantidadeTarefas and proximoId" width="100%">
 
 ### Task lifecycle
 
 A task starts as pending when it is registered and becomes completed when marked with `MT`.
 
-<p align="center">
-  <img src="assets/diagrams/task-states.png" alt="Task states: Pending to Completed" width="100%">
-</p>
+<img src="assets/diagrams/task-states.png" alt="Task states: Pending to Completed" width="100%">
 
 ## Limitations
 
