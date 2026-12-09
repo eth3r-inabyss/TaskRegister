@@ -57,14 +57,7 @@ public class Program
                     {
                         int id = taskManager.RegisterTask(argument);
 
-                        if (id == -1)
-                        {
-                            Console.WriteLine("No more tasks can be registered.");
-                        }
-                        else
-                        {
-                            Console.WriteLine("Task registered. The identifier is: " + id);
-                        }
+                        Console.WriteLine("Task registered. The identifier is: " + id);
                     }
 
                     break;

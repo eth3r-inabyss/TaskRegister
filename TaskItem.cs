@@ -1,36 +1,15 @@
 public class TaskItem
 {
-    private readonly int id;
-    private readonly string description;
-    private bool completed;
-
-    // Propriedades só de leitura
-    public int Id
-    {
-        get { return id; }
-    }
-
-    public string Description
-    {
-        get { return description; }
-    }
-
-    public bool Completed
-    {
-        get { return completed; }
-    }
+    public string Description { get; private set; }
+    public bool Completed { get; private set; }
 
     // Construtor
-    public TaskItem(int id, string description)
+    public TaskItem(string description)
     {
-        this.id = id;
-        this.description = description;
-        completed = false;
+        Description = description;
+        Completed = false;
     }
 
     // Marca a tarefa como concluída
-    public void MarkCompleted()
-    {
-        completed = true;
-    }
+    public void MarkCompleted() { Completed = true; }
 }

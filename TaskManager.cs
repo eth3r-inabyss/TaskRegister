@@ -1,38 +1,23 @@
 
 public class TaskManager
 {
-    private TaskItem[] tasks;
+    private List<TaskItem> tasks = new List<TaskItem>();
     private int taskCount;
-    private int nextId;
 
-    public TaskManager()
-    {
-        tasks = new TaskItem[100];
-        taskCount = 0;
-        nextId = 1;
-    }
+	// Constructor
+    public TaskManager() {}
 
-    // Regista uma tarefa e devolve o seu identificador
+    // Regista uma tarefa e devolve o id/identificador
     public int RegisterTask(string description)
-    {
-        if (taskCount >= tasks.Length)
-        {
-            return -1;
-        }
-
-        int id = nextId;
-
-        tasks[taskCount] = new TaskItem(id, description);
-        taskCount++;
-        nextId++;
-
-        return id;
-    }
+	{
+		tasks.Add(new TaskItem(description));
+		return (tasks.Count);
+	}
 
     // Lista todas as tasks
     public void ListTasks()
     {
-        if (taskCount == 0)
+        if (tasks.Count == 0)
         {
             Console.WriteLine("No tasks have been registered yet.");
             return;
@@ -40,23 +25,12 @@ public class TaskManager
 
         Console.WriteLine("Registered tasks:");
 
-        for (int i = 0; i < taskCount; i++)
+        for (int i = 0; i < tasks.Count; i++)
         {
-            string status;
-
-            if (tasks[i].Completed)
-            {
-                status = "Completed";
-            }
-            else
-            {
-                status = "Pending";
-            }
-
             Console.WriteLine(
-                "ID: " + tasks[i].Id +
+                "ID: " + (i + 1)+
                 " | Description: " + tasks[i].Description +
-                " | Status: " + status
+                " | Status: " + ((tasks[i].Completed) ? "Completed" : "Pending")
             );
         }
     }
@@ -64,15 +38,10 @@ public class TaskManager
     // Procura uma tarefa pelo ID e marca-a como concluída
     public bool MarkTaskCompleted(int id)
     {
-        for (int i = 0; i < taskCount; i++)
-        {
-            if (tasks[i].Id == id)
-            {
-                tasks[i].MarkCompleted();
-                return true;
-            }
-        }
+       if (id > tasks.Count || id < 1)
+		   return (false);
 
-        return false;
+	   tasks[id - 1].MarkCompleted();
+	   return (true);
     }
 }
