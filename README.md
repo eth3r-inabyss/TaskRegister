@@ -35,7 +35,7 @@ dotnet --version
 Clone the repository:
 
 ```bash
-git clone https://github.com/eth3r-inabyss/TaskRegister.git
+git clone https://github.com/YOUR_USERNAME/TaskRegister.git
 cd TaskRegister
 ```
 
@@ -86,6 +86,8 @@ Once the application starts, it displays the available commands:
 
 ### Examples
 
+The command menu is printed again before every prompt; the examples below leave it out for brevity.
+
 **1. Register a task**
 
 ```text
@@ -99,7 +101,6 @@ You can also enter `RT` without a description. The application will prompt you t
 
 ```text
 > LT
-
 Registered tasks:
 ID: 1 | Description: Study C# | Status: Pending
 ```
