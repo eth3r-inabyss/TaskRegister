@@ -4,66 +4,66 @@ public class Program
 {
     static void Main()
     {
-        GestorTarefas gestor = new GestorTarefas();
-        bool continuar = true;
+        TaskManager taskManager = new TaskManager();
+        bool running = true;
 
         Console.WriteLine("==================================");
-        Console.WriteLine("        GESTOR DE TAREFAS");
+        Console.WriteLine("           TASK MANAGER");
         Console.WriteLine("==================================");
 
-        while (continuar)
+        while (running)
         {
             Console.WriteLine();
-            Console.WriteLine("Comandos disponíveis:");
-            Console.WriteLine("RT <descrição>  - Registar uma tarefa");
-            Console.WriteLine("LT              - Listar as tarefas");
-            Console.WriteLine("MT <ID>         - Marcar uma tarefa como concluída");
-            Console.WriteLine("Q               - Terminar o programa");
+            Console.WriteLine("Available commands:");
+            Console.WriteLine("RT <description>  - Register a task");
+            Console.WriteLine("LT                - List the tasks");
+            Console.WriteLine("MT <ID>           - Mark a task as completed");
+            Console.WriteLine("Q                 - Exit the application");
             Console.Write("> ");
 
-            string entrada = (Console.ReadLine() ?? "").Trim();
+            string input = (Console.ReadLine() ?? "").Trim();
 
-            if (entrada == "")
+            if (input == "")
                 continue;
 
-            int posicaoEspaco = entrada.IndexOf(' ');
-            string comando;
-            string argumento;
+            int spaceIndex = input.IndexOf(' ');
+            string command;
+            string argument;
 
-            if (posicaoEspaco == -1)
+            if (spaceIndex == -1)
             {
-                comando = entrada.ToUpper();
-                argumento = "";
+                command = input.ToUpper();
+                argument = "";
             }
             else
             {
-                comando = entrada.Substring(0, posicaoEspaco).ToUpper();
-                argumento = entrada.Substring(posicaoEspaco + 1).Trim();
+                command = input.Substring(0, spaceIndex).ToUpper();
+                argument = input.Substring(spaceIndex + 1).Trim();
             }
 
-            switch (comando)
+            switch (command)
             {
                 case "RT":
                 {
-                    if (argumento == "")
+                    if (argument == "")
                     {
-                        Console.Write("Introduza a descrição da tarefa: ");
-                        argumento = (Console.ReadLine() ?? "").Trim();
+                        Console.Write("Enter the task description: ");
+                        argument = (Console.ReadLine() ?? "").Trim();
                     }
 
-                    if (argumento == "")
-                        Console.WriteLine("A descrição não pode estar vazia.");
+                    if (argument == "")
+                        Console.WriteLine("The description cannot be empty.");
                     else
                     {
-                        int id = gestor.RegistarTarefa(argumento);
+                        int id = taskManager.RegisterTask(argument);
 
                         if (id == -1)
                         {
-                            Console.WriteLine("Não é possível registar mais tarefas.");
+                            Console.WriteLine("No more tasks can be registered.");
                         }
                         else
                         {
-                            Console.WriteLine("Tarefa registada. O identificador é: " + id);
+                            Console.WriteLine("Task registered. The identifier is: " + id);
                         }
                     }
 
@@ -71,41 +71,41 @@ public class Program
                 }
 
                 case "LT":
-                    gestor.ListarTarefas();
+                    taskManager.ListTasks();
                     break;
 
                 case "MT":
                 {
-                    if (argumento == "")
+                    if (argument == "")
                     {
-                        Console.Write("Introduza o ID da tarefa: ");
-                        argumento = (Console.ReadLine() ?? "").Trim();
+                        Console.Write("Enter the task ID: ");
+                        argument = (Console.ReadLine() ?? "").Trim();
                     }
 
-                    int idTarefa;
+                    int taskId;
 
-                    if (int.TryParse(argumento, out idTarefa))
+                    if (int.TryParse(argument, out taskId))
                     {
-                        bool encontrada = gestor.MarcarTarefaConcluida(idTarefa);
+                        bool found = taskManager.MarkTaskCompleted(taskId);
 
-                        if (encontrada)
-                            Console.WriteLine("Tarefa marcada como concluída.");
+                        if (found)
+                            Console.WriteLine("Task marked as completed.");
                         else
-                            Console.WriteLine("Não foi encontrada uma tarefa com esse ID.");
+                            Console.WriteLine("No task was found with that ID.");
                     }
                     else
-                        Console.WriteLine("ID inválido.");
+                        Console.WriteLine("Invalid ID.");
 
                     break;
                 }
 
                 case "Q":
-                    Console.WriteLine("A terminar o programa. Até à próxima!");
-                    continuar = false;
+                    Console.WriteLine("Exiting the application. See you next time!");
+                    running = false;
                     break;
 
                 default:
-                    Console.WriteLine("Comando inválido. Usa RT, LT, MT ou Q.");
+                    Console.WriteLine("Invalid command. Use RT, LT, MT or Q.");
                     break;
             }
         }

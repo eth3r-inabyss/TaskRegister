@@ -35,7 +35,7 @@ dotnet --version
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/TaskRegister.git
+git clone https://github.com/eth3r-inabyss/TaskRegister.git
 cd TaskRegister
 ```
 
@@ -124,8 +124,8 @@ Exiting the application. See you next time!
 TaskRegister/
 ├── assets/             # Logo, banner, diagrams and other visual assets
 ├── Program.cs          # Application entry point and command handling
-├── GestorTarefas.cs    # Task management logic
-├── Tarefa.cs           # Task entity and its properties
+├── TaskManager.cs      # Task management logic
+├── TaskItem.cs         # Task entity and its properties
 ├── TaskRegister.csproj # Project configuration
 └── README.md
 ```
@@ -135,10 +135,10 @@ TaskRegister/
 The application follows a simple object-oriented structure:
 
 - **Program:** Handles user interaction, reads commands and delegates operations to the task manager.
-- **GestorTarefas:** Manages task registration, listing and completion.
-- **Tarefa:** Represents an individual task, storing its ID, description and completion status.
+- **TaskManager:** Manages task registration, listing and completion.
+- **TaskItem:** Represents an individual task, storing its ID, description and completion status.
 
-<img src="assets/diagrams/classes.png" alt="Class diagram: Program uses GestorTarefas, which holds up to 100 Tarefa objects" width="100%">
+<img src="assets/diagrams/classes.png" alt="Class diagram: Program uses TaskManager, which holds up to 100 TaskItem objects" width="100%">
 
 ### Command loop
 
@@ -150,7 +150,7 @@ The application follows a simple object-oriented structure:
 
 Tasks are stored in an in-memory array with a maximum capacity of **100 tasks**. Each task receives a unique, incrementing identifier during the application's execution.
 
-<img src="assets/diagrams/storage.png" alt="Storage diagram: an array of 100 slots with quantidadeTarefas and proximoId" width="100%">
+<img src="assets/diagrams/storage.png" alt="Storage diagram: an array of 100 slots with taskCount and nextId" width="100%">
 
 ### Task lifecycle
 
