@@ -35,7 +35,7 @@ dotnet --version
 Clone the repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/TaskRegister.git
+git clone https://github.com/eth3r-inabyss/TaskRegister.git
 cd TaskRegister
 ```
 
