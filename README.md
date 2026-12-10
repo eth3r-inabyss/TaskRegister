@@ -149,9 +149,11 @@ The application follows a simple object-oriented structure:
 
 ### Storage
 
-Tasks are stored in an in-memory array with a maximum capacity of **100 tasks**. Each task receives a unique, incrementing identifier during the application's execution.
+Tasks are stored in an in-memory list with no fixed capacity. The list grows dynamically as tasks are created. Each task receives a unique, incrementing identifier during the application's execution.
+> [NOTE!]
+> Outdated image: it still shows the old 100-task limit. It will be updated soon.
 
-<img src="assets/diagrams/storage.png" alt="Storage diagram: an array of 100 slots with taskCount and nextId" width="100%">
+<!-- ![old diagram](old-link.png) -->
 
 ### Task lifecycle
 
@@ -161,8 +163,8 @@ A task starts as pending when it is registered and becomes completed when marked
 
 ## Limitations
 
-- Tasks are stored in memory and are lost when the application terminates.
-- The application supports a maximum of 100 tasks per execution.
+- Tasks are stored in memory and are lost when the application terminates. 
+- The application supports a maximum of 100 tasks per execution `✓ Overcome`
 - Tasks cannot currently be edited or deleted.
 - There is no persistent storage or database integration.
 
