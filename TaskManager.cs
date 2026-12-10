@@ -2,7 +2,6 @@
 public class TaskManager
 {
     private List<TaskItem> tasks = new List<TaskItem>();
-    private int taskCount;
 
 	// Constructor
     public TaskManager() {}
@@ -24,7 +23,7 @@ public class TaskManager
         }
 
         Console.WriteLine("Registered tasks:");
-
+		
         for (int i = 0; i < tasks.Count; i++)
         {
             Console.WriteLine(
